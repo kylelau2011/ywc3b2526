@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ying Wa College - Class 3B</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7ffef; /* Very light background */
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ywc-dark': '#1f2937', /* Dark Gray (Primary: formerly Blue) */
+                        'ywc-accent': '#4b5563', /* Medium Gray (Accent: formerly Gold) */
+                        'ywc-bg-light': '#f9fafb', /* Very Light Gray (Section Background) */
+                    }
+                }
+            }
+        }
+        
+        // Global function to show messages (replaces alert)
+        function showMessage(message, type = 'info') {
+            const box = document.getElementById('message-box');
+            const icon = document.getElementById('message-icon');
+            const text = document.getElementById('message-text');
+
+            let bgColor, iconSvg;
+
+            switch (type) {
+                case 'error':
+                    // Keeping red for clear error signaling
+                    bgColor = 'bg-red-500'; 
+                    iconSvg = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                    break;
+                case 'success':
+                    // Using gray/white for success
+                    bgColor = 'bg-gray-700';
+                    iconSvg = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                    break;
+                case 'info':
+                default:
+                    // Using primary dark gray for info
+                    bgColor = 'bg-ywc-dark'; 
+                    iconSvg = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
+                    break;
+            }
+
+            box.className = `fixed top-5 right-5 z-[1001] p-4 rounded-lg shadow-xl text-white transition-opacity duration-300 ${bgColor}`;
+            icon.innerHTML = iconSvg;
+            text.textContent = message;
+            box.style.display = 'flex';
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+
+            setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+                setTimeout(() => {
+                    box.style.display = 'none';
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</head>
+<body class="text-gray-800">
+
+    <!-- Global Message Box (Replaces alert/confirm) -->
+    <div id="message-box" class="fixed top-5 right-5 z-[1001] p-4 rounded-lg shadow-xl text-white transition-opacity duration-300 opacity-0 hidden" style="min-width: 250px;">
+        <div class="flex items-center space-x-3">
+            <div id="message-icon"></div>
+            <p id="message-text" class="font-medium"></p>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Title -->
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-2xl font-extrabold text-ywc-dark tracking-tight">YWC 3B</span>
+                    <span class="hidden sm:inline text-ywc-accent font-medium border-l border-ywc-bg-light pl-2">The Class of Brilliance</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#leaders" class="text-gray-600 hover:text-ywc-dark transition duration-150 p-2 rounded-lg hover:bg-ywc-bg-light">Leaders</a>
+                    <a href="#announcements" class="text-gray-600 hover:text-ywc-dark transition duration-150 p-2 rounded-lg hover:bg-ywc-bg-light">News & Events</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-ywc-dark transition duration-150 p-2 rounded-lg hover:bg-ywc-bg-light">Gallery</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-ywc-dark hover:bg-ywc-bg-light focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ywc-dark">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ywc-dark/95">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#leaders" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-ywc-accent/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Leaders</a>
+                <a href="#announcements" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-ywc-accent/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">News & Events</a>
+                <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-ywc-accent/50" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Gallery</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-ywc-dark text-white py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-6xl font-extrabold mb-4 leading-tight">
+                Welcome to <span class="text-ywc-accent">Class 3B</span>
+            </h1>
+            <p class="text-xl sm:text-2xl mb-8 font-light max-w-3xl mx-auto">
+                "One team, 3B's a dream."
+            </p>
+        </div>
+    </header>
+
+    <main class="py-12 md:py-16">
+
+        <!-- Class Leaders Section -->
+        <section id="leaders" class="bg-ywc-bg-light py-12 mb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-ywc-dark mb-4 border-b-2 border-ywc-accent inline-block pb-1">Our Class Leadership</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">Meet the dedicated students who help steer Class 3B toward success.</p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <!-- Leader 1: Chairman -->
+                    <div class="text-center bg-white p-6 rounded-xl shadow-md">
+                        <img src="https://placehold.co/150x150/d1d5db/333?text=Chairman" alt="Class Leader Photo" class="w-24 h-24 mx-auto rounded-full object-cover mb-4 border-4 border-ywc-accent">
+                        <h4 class="text-xl font-semibold text-gray-800">Jayden Tsui</h4>
+                        <p class="text-ywc-dark font-medium">Chairman</p>
+                    </div>
+                    <!-- Leader 2: Vice Chairman -->
+                    <div class="text-center bg-white p-6 rounded-xl shadow-md">
+                        <img src="https://placehold.co/150x150/d1d5db/333?text=Vice+Chairman" alt="Class Leader Photo" class="w-24 h-24 mx-auto rounded-full object-cover mb-4 border-4 border-ywc-accent">
+                        <h4 class="text-xl font-semibold text-gray-800">Nathan Chiu</h4>
+                        <p class="text-ywc-dark font-medium">Vice Chairman</p>
+                    </div>
+                    <!-- Leader 3: Secretary -->
+                    <div class="text-center bg-white p-6 rounded-xl shadow-md">
+                        <img src="https://placehold.co/150x150/d1d5db/333?text=Secretary" alt="Class Leader Photo" class="w-24 h-24 mx-auto rounded-full object-cover mb-4 border-4 border-ywc-accent">
+                        <h4 class="text-xl font-semibold text-gray-800">Kyle Lau</h4>
+                        <p class="text-ywc-dark font-medium">Secretary</p>
+                    </div>
+                    <!-- Leader 4: Assistant -->
+                    <div class="text-center bg-white p-6 rounded-xl shadow-md">
+                        <img src="https://placehold.co/150x150/d1d5db/333?text=Assistant" alt="Class Leader Photo" class="w-24 h-24 mx-auto rounded-full object-cover mb-4 border-4 border-ywc-accent">
+                        <h4 class="text-xl font-semibold text-gray-800">Stephen Leung</h4>
+                        <p class="text-ywc-dark font-medium">Assistant</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements/News Section -->
+        <section id="announcements" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-ywc-dark mb-4 border-b-2 border-ywc-accent inline-block pb-1">Latest News & Events</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">Stay up-to-date with important dates and class achievements.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Announcement Card 1: Committee Meeting -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-ywc-dark">
+                    <p class="text-sm text-gray-500 mb-2">29 SEP 2025</p>
+                    <h3 class="text-xl font-bold text-ywc-dark mb-3">2nd Class Committee Meeting</h3>
+                    <p class="text-gray-600 mb-4">Our meeting was successfully held, discussing updates on the board design, the Hymn Singing contest, and the Mooncake Sharing session on Oct 3.</p>
+                    <span class="inline-block bg-ywc-dark/10 text-ywc-dark text-xs font-semibold px-2.5 py-0.5 rounded-full">MEETING</span>
+                </div>
+                
+                <!-- Announcement Card 2: Student Council Election (Green replaced with gray) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-gray-400">
+                    <p class="text-sm text-gray-500 mb-2">25 SEP 2025</p>
+                    <h3 class="text-xl font-bold text-ywc-dark mb-3">Student Council Election Results</h3>
+                    <p class="text-gray-600 mb-4">Congratulations to <i>Utopia</i>, who has been elected as the new Student Council for the 2025-2026 academic year!</p>
+                    <span class="inline-block bg-gray-200 text-gray-700 text-xs font-semibold px-2.5 py-0.5 rounded-full">SCHOOL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section (Google Drive Link) -->
+        <section id="gallery" class="py-12 bg-ywc-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-ywc-dark mb-4 border-b-2 border-ywc-accent inline-block pb-1">Class Photo Highlights</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                        View and contribute to our shared photo archive via Google Drive.
+                        <br class="hidden sm:inline"> Click the button below to access the full gallery!
+                    </p>
+                </div>
+
+                <!-- Google Drive Link Button -->
+                <div class="flex justify-center p-8">
+                    <a href="https://drive.google.com/drive/folders/1q0W9PyAdA5qLwsJ9VSzUwORZEB2mIVsV?usp=sharing" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center space-x-3 bg-ywc-dark hover:bg-ywc-accent text-white font-bold py-4 px-10 rounded-xl shadow-2xl transform hover:scale-105 transition duration-300 text-lg">
+                        <!-- Icon SVG (Google Drive) -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.74 15.01L5.5 11.2 11.83 0h6.16l-3.02 5.01L22 15.01H7.74zM16.27 15.01l-1.63 2.89L13.14 24H7l3.86-6.68 5.41.69zM4.92 18.06l3.86-6.68L12.55 18H5.97L4.92 18.06z" fill="white"/>
+                        </svg>
+                        <span>Access Class 3B Shared Drive</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-4 text-gray-300">&copy; 2025 Ying Wa College Class 3B. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6">
+                <!-- Motto -->
+                <a href="#!" class="text-gray-400 hover:text-ywc-accent transition duration-150">Steadfast Faith, Beneficient Deeds</a>
+                <span class="text-gray-600">|</span>
+                <a href="mailto:3b@yingwa.edu.hk" class="text-gray-400 hover:text-ywc-accent transition duration-150">Contact 3B</a>
+            </div>
+            <!-- Credit line -->
+            <p class="mt-4 text-sm text-gray-500">
+                Created by the 3B Class Committee.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // 1. Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
